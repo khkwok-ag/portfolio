@@ -1,0 +1,62 @@
+---
+import { profile } from "../../data/profile";
+---
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Open to opportunities · {profile.contact.location}</span>
+      </div>
+      <p class="hero-role">{profile.name} · {profile.role}</p>
+      <h1 class="hero-headline">{profile.tagline}</h1>
+      <p class="hero-intro">{profile.intro}</p>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">Explore Projects</a>
+        <a class="btn" href={`mailto:${profile.contact.email}`}>Contact Me</a>
+        <a class="btn" href={profile.contact.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+
+    <aside class="spec-panel" aria-label="System Profile">
+      <div class="spec-bar">
+        <span class="spec-dot"></span>
+        <span class="spec-dot"></span>
+        <span class="spec-dot"></span>
+        <span class="spec-title">profile.yaml</span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">3+</div>
+          <div class="hero-stat-label">Years Exp.</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">CCNA</div>
+          <div class="hero-stat-label">Certified</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">MPLS</div>
+          <div class="hero-stat-label">Cloud · SOPs</div>
+        </div>
+      </div>
+
+      <div class="spec-body">
+        <div>
+          <div class="spec-label">focus</div>
+          <div class="spec-value">{profile.focus.join(" · ")}</div>
+        </div>
+        <div>
+          <div class="spec-label">core_stack</div>
+          <div class="spec-value">{profile.currentStack.join(" · ")}</div>
+        </div>
+        <div>
+          <div class="spec-label">interests</div>
+          <div class="spec-value">{profile.interests.join(" · ")}</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

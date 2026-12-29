@@ -1,0 +1,87 @@
+---
+import { projects } from "../../data/projects";
+---
+
+<section id="projects" class="section">
+  <div class="section-grid">
+    <div class="section-aside">
+      <div class="section-index">04 / WORK</div>
+      <h2>Projects</h2>
+      <p class="section-note">Selected infrastructure, networking, and homelab initiatives.</p>
+    </div>
+
+    <div>
+      <div class="project-grid">
+        {projects.map((project, index) => (
+          <article class="project-card">
+            <div>
+              <div class="project-num">{String(index + 1).padStart(2, "0")} · {project.tag}</div>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+              <div class="stack">
+                {project.stack.map((item) => (
+                  <span>{item}</span>
+                ))}
+              </div>
+            </div>
+
+            {project.link && (
+              <div class="project-footer">
+                <a href={project.link} target="_blank" rel="noreferrer" class="project-link">
+                  View Repository ↗
+                </a>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <figure class="arch-card" aria-label="Sanitized Homelab Architecture Diagram">
+        <figcaption class="spec-label" style="margin-bottom: 0.75rem;">
+          homelab_topology.svg · sanitized architecture overview
+        </figcaption>
+        <svg viewBox="0 0 760 190" class="arch-svg" role="img" aria-label="Homelab network and Kubernetes topology">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.65" />
+            </marker>
+          </defs>
+
+          <!-- Edge -->
+          <rect x="12" y="54" width="136" height="82" rx="8" class="arch-node" />
+          <text x="80" y="82" text-anchor="middle" class="arch-title">Edge &amp; Access</text>
+          <text x="80" y="102" text-anchor="middle" class="arch-sub">Cloudflare Tunnel</text>
+          <text x="80" y="118" text-anchor="middle" class="arch-sub">NetBird Mesh VPN</text>
+
+          <!-- Firewall -->
+          <rect x="188" y="42" width="150" height="106" rx="8" class="arch-node arch-accent" />
+          <text x="263" y="72" text-anchor="middle" class="arch-title">OPNsense HA</text>
+          <text x="263" y="92" text-anchor="middle" class="arch-sub">CARP + 4 VLANs</text>
+          <text x="263" y="110" text-anchor="middle" class="arch-sub">MGMT · K8S</text>
+          <text x="263" y="126" text-anchor="middle" class="arch-sub">DMZ · Storage</text>
+
+          <!-- Proxmox / k3s -->
+          <rect x="378" y="20" width="196" height="150" rx="8" class="arch-node" />
+          <text x="476" y="48" text-anchor="middle" class="arch-title">3× Proxmox VE Cluster</text>
+          <rect x="394" y="62" width="164" height="44" rx="6" class="arch-subnode" />
+          <text x="476" y="82" text-anchor="middle" class="arch-title-sm">7-node k3s HA</text>
+          <text x="476" y="96" text-anchor="middle" class="arch-sub">Cilium eBPF · MetalLB</text>
+          <rect x="394" y="114" width="164" height="42" rx="6" class="arch-subnode" />
+          <text x="476" y="133" text-anchor="middle" class="arch-title-sm">GitOps &amp; Identity</text>
+          <text x="476" y="147" text-anchor="middle" class="arch-sub">ArgoCD · Authentik SSO</text>
+
+          <!-- Storage -->
+          <rect x="612" y="54" width="136" height="82" rx="8" class="arch-node" />
+          <text x="680" y="82" text-anchor="middle" class="arch-title">Storage &amp; DR</text>
+          <text x="680" y="102" text-anchor="middle" class="arch-sub">Longhorn Replicas</text>
+          <text x="680" y="118" text-anchor="middle" class="arch-sub">TrueNAS / S3 Garage</text>
+
+          <!-- Connectors -->
+          <line x1="148" y1="95" x2="184" y2="95" class="arch-line" marker-end="url(#arr)" />
+          <line x1="338" y1="95" x2="374" y2="95" class="arch-line" marker-end="url(#arr)" />
+          <line x1="574" y1="95" x2="608" y2="95" class="arch-line" marker-end="url(#arr)" />
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>

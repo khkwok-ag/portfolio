@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/shared/Header.astro";
+import Footer from "../components/shared/Footer.astro";
+import HeroSection from "../components/home/HeroSection.astro";
+import AboutSection from "../components/home/AboutSection.astro";
+import ExperienceSection from "../components/home/ExperienceSection.astro";
+import SkillsSection from "../components/home/SkillsSection.astro";
+import ProjectsSection from "../components/home/ProjectsSection.astro";
+import ContactSection from "../components/home/ContactSection.astro";
+import PrintCV from "../components/shared/PrintCV.astro";
+---
+
+<BaseLayout
+  title="Simon Kwok | Network Engineer"
+  description="CV and portfolio of Simon Kwok, a service provider Network Engineer specializing in MPLS backbone, core network design, NNIs, and multi-vendor lab validation."
+>
+  <Header />
+  <main class="container view-stage">
+    <div class="view-pane is-active" data-view="home">
+      <HeroSection />
+    </div>
+    <div class="view-pane" data-view="about">
+      <AboutSection />
+    </div>
+    <div class="view-pane" data-view="experience">
+      <ExperienceSection />
+    </div>
+    <div class="view-pane" data-view="skills">
+      <SkillsSection />
+    </div>
+    <div class="view-pane" data-view="projects">
+      <ProjectsSection />
+    </div>
+    <div class="view-pane" data-view="contact">
+      <ContactSection />
+    </div>
+  </main>
+  <Footer />
+  <PrintCV />
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import { profile } from "../../data/profile";
+---
+
+<section id="skills" class="section">
+  <div class="section-grid">
+    <div class="section-aside">
+      <div class="section-index">03 / CAPABILITIES</div>
+      <h2>Skills</h2>
+      <p class="section-note">Core domains across networking, cloud, and automation.</p>
+    </div>
+
+    <div class="skill-grid">
+      {profile.skillGroups.map((group) => (
+        <div class="skill-card">
+          <div class="spec-label">{group.category}</div>
+          <div class="skill-list">
+            {group.items.map((skill) => (
+              <span class="tag">{skill}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

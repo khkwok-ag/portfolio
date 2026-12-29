@@ -1,0 +1,100 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Portfolio website built with Astro.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="c">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+    <div class="theme-switcher" role="group" aria-label="Design Options">
+      <button type="button" data-set-theme="a">A · Light</button>
+      <button type="button" data-set-theme="b">B · Dark</button>
+      <button type="button" data-set-theme="c" class="active">C · Warm</button>
+    </div>
+    <script is:inline>
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('[data-set-theme]');
+      function applyTheme(t) {
+        if (t === 'b') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', t);
+        buttons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.setTheme === t);
+        });
+      }
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+      });
+
+      // Smooth fade-swap section navigation
+      const panes = Array.from(document.querySelectorAll('[data-view]'));
+      const navLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
+      let currentView = 'home';
+      let isTransitioning = false;
+
+      function setActiveNav(viewId) {
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach((a) => {
+          a.classList.toggle('is-current', a.getAttribute('href') === '#' + viewId);
+        });
+      }
+
+      function showView(targetId, pushHash = true) {
+        const nextPane = panes.find((p) => p.dataset.view === targetId);
+        const curPane = panes.find((p) => p.dataset.view === currentView);
+        if (!nextPane || targetId === currentView || isTransitioning) return;
+
+        isTransitioning = true;
+        setActiveNav(targetId);
+
+        if (curPane) {
+          curPane.classList.add('is-leaving');
+          curPane.classList.remove('is-active');
+        }
+
+        setTimeout(() => {
+          if (curPane) curPane.classList.remove('is-leaving');
+          nextPane.classList.add('is-active');
+          currentView = targetId;
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          if (pushHash) history.replaceState(null, '', '#' + targetId);
+          isTransitioning = false;
+        }, 180);
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || href === '#') return;
+          const id = href.slice(1);
+          if (panes.some((p) => p.dataset.view === id)) {
+            e.preventDefault();
+            showView(id);
+          }
+        });
+      });
+
+      const initialHash = window.location.hash.slice(1);
+      if (initialHash && panes.some((p) => p.dataset.view === initialHash)) {
+        panes.forEach((p) => p.classList.toggle('is-active', p.dataset.view === initialHash));
+        currentView = initialHash;
+      }
+      setActiveNav(currentView);
+    </script>
+  </body>
+</html>

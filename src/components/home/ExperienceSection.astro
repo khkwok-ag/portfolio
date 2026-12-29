@@ -1,0 +1,51 @@
+---
+import { profile } from "../../data/profile";
+---
+
+<section id="experience" class="section">
+  <div class="section-grid">
+    <div class="section-aside">
+      <div class="section-index">02 / BACKGROUND</div>
+      <h2>Experience</h2>
+      <p class="section-note">Career history, education, and certifications.</p>
+    </div>
+
+    <div>
+      <div class="timeline">
+        {profile.experience.map((item) => (
+          <article class="timeline-item">
+            <div class="exp-header">
+              <h3>{item.role}</h3>
+              <span class="exp-period">{item.period}</span>
+            </div>
+            <div class="exp-company">{item.company} · {item.location}</div>
+            <ul class="highlights">
+              {item.highlights.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="edu-cert-row">
+        <div class="mini-card">
+          <div class="spec-label">education</div>
+          {profile.education.map((edu) => (
+            <div>
+              <div class="mini-title">{edu.degree}</div>
+              <div class="mini-meta">{edu.institution} · {edu.period}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mini-card">
+          <div class="spec-label">certifications</div>
+          {profile.certifications.map((cert) => (
+            <div class="mini-title">{cert}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

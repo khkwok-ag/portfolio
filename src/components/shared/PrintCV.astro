@@ -1,0 +1,91 @@
+---
+import { profile } from "../../data/profile";
+import { projects } from "../../data/projects";
+---
+
+<article class="print-cv" aria-hidden="true">
+  <header class="cv-head">
+    <div>
+      <h1>{profile.name}</h1>
+      <div class="cv-role">{profile.role}</div>
+      <div class="cv-tagline">{profile.tagline}</div>
+    </div>
+    <div class="cv-contact">
+      <div>{profile.contact.location}</div>
+      <div>{profile.contact.email}</div>
+      <div>github.com/khkwok-ag</div>
+    </div>
+  </header>
+
+  <section class="cv-sec">
+    <h2>Summary</h2>
+    <p>{profile.about}</p>
+  </section>
+
+  <section class="cv-sec">
+    <h2>Experience</h2>
+    {profile.experience.map((item) => (
+      <div class="cv-item">
+        <div class="cv-row">
+          <div>
+            <strong>{item.role}</strong>
+            <span class="cv-company"> · {item.company}, {item.location}</span>
+          </div>
+          <span class="cv-date">{item.period}</span>
+        </div>
+        <ul>
+          {item.highlights.map((bullet) => (
+            <li>{bullet}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="cv-sec">
+    <h2>Selected Projects</h2>
+    <ul class="cv-proj-list">
+      {projects.map((p) => (
+        <li>
+          <div class="cv-row">
+            <strong>{p.title}</strong>
+            <span class="cv-proj-tag">{p.tag}</span>
+          </div>
+          <div class="cv-proj-desc">{p.summary}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="cv-sec">
+    <h2>Technical Skills</h2>
+    <div class="cv-skill-table">
+      {profile.skillGroups.map((g) => (
+        <div class="cv-skill-row">
+          <div class="cv-skill-cat">{g.category}</div>
+          <div class="cv-skill-val">{g.items.join(" · ")}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="cv-sec cv-bottom">
+    <div>
+      <h2>Education</h2>
+      {profile.education.map((edu) => (
+        <div class="cv-edu">
+          <div class="cv-row">
+            <strong>{edu.degree}</strong>
+          </div>
+          <div class="cv-edu-meta">{edu.institution} · {edu.period}</div>
+        </div>
+      ))}
+    </div>
+    <div>
+      <h2>Certifications</h2>
+      {profile.certifications.map((cert) => (
+        <div class="cv-edu"><strong>{cert}</strong></div>
+      ))}
+    </div>
+  </section>
+</article>

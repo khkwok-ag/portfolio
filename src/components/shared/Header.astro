@@ -1,0 +1,30 @@
+---
+import { profile } from "../../data/profile";
+
+const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <span class="brand-mark">SK</span>
+      <span>{profile.name}</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      {navItems.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+      <button type="button" class="print-btn" onclick="window.print()">
+        Save PDF
+      </button>
+    </nav>
+  </div>
+</header>
